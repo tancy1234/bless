@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>每日鼓励语</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #f8e8df, #f5dce5);
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        .container {
+            background: white;
+            width: 90%;
+            max-width: 600px;
+            padding: 50px 35px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #b47783;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #999;
+            margin-bottom: 35px;
+        }
+
+        #sentence {
+            font-size: 24px;
+            line-height: 1.8;
+            color: #555;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 13px 30px;
+            border: none;
+            border-radius: 30px;
+            background: #d69aa8;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #bd7f90;
+        }
+
+        .footer {
+            margin-top: 35px;
+            color: #bbb;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>今日鼓励语 ♡</h1>
+        <p class="subtitle">愿今天的你，也能得到一点力量。</p>
+
+        <div id="sentence">
+            正在加载...
+        </div>
+
+        <button onclick="showNext()">
+            换一句鼓励语 ✨
+        </button>
+
+        <div class="footer">
+            每一天，都有新的盼望。
+        </div>
+    </div>
+
+    <script>
+        let sentences = [];
+        let currentIndex = -1;
+
+        async function loadSentences() {
+            try {
+                const response = await fetch("encouragement.json");
+                const data = await response.json();
+
+                sentences = data.encouragements;
+
+                showNext();
+
+            } catch (error) {
+                document.getElementById("sentence").innerText =
+                    "无法读取鼓励语，请检查 JSON 文件。";
+            }
+        }
+
+        function showNext() {
+            if (sentences.length === 0) return;
+
+            let nextIndex;
+
+            if (sentences.length === 1) {
+                nextIndex = 0;
+            } else {
+                do {
+                    nextIndex = Math.floor(
+                        Math.random() * sentences.length
+                    );
+                } while (nextIndex === currentIndex);
+            }
+
+            currentIndex = nextIndex;
+
+            document.getElementById("sentence").innerText =
+                sentences[currentIndex];
+        }
+
+        loadSentences();
+    </script>
+
+</body>
+</html>
